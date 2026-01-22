@@ -20,8 +20,22 @@ class FormContact extends Component
         ]);
 
 
+
+
         // tmp in log file
         Log::info("New contact added: Name: {$this->name}, Email: {$this->email}, Phone: {$this->phone}");
+
+        // Reset form fields
+        // option 1
+        // $this->name = '';
+        // $this->email = '';
+        // $this->phone = '';
+
+        // option 2
+        // $this->reset();
+
+        // option 3
+        // $this->reset(['name', 'email', 'phone']);
     }
 
     public function render()
