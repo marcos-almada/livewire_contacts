@@ -2,10 +2,28 @@
 
 namespace App\Livewire;
 
+use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 
 class FormContact extends Component
 {
+
+    public $name, $email, $phone;
+
+    public function newContact()
+    {
+        // Validate input data
+        $this->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:contacts,email',
+            'phone' => 'nullable|string|max:20',
+        ]);
+
+
+        // tmp in log file
+        Log::info("New contact added: Name: {$this->name}, Email: {$this->email}, Phone: {$this->phone}");
+    }
+
     public function render()
     {
         return view('livewire.form-contact');
