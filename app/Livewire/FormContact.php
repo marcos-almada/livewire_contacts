@@ -64,8 +64,16 @@ class FormContact extends Component
 
         /// Verificar se o contato foi criado ou se ocorreu um conflito de duplicidade
         if ($result->wasRecentlyCreated) {
+
+            $this->reset(); // resetar o formulário apenas se o contato foi criado com sucesso
+
+            // Set success message
             $this->success = 'Contact added successfully!';
-            $this->reset(['name', 'email', 'phone']);
+
+            // create event to inform other components
+            $this->dispatch('contactAdded');
+
+
         } else {
             $this->error = 'A contact already exists.';
         }
