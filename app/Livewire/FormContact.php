@@ -17,6 +17,10 @@ class FormContact extends Component
     #[Validate('nullable|string|max:20')]
     public $phone;
 
+    // error and success messages
+    public $error = '';
+    public $success = '';
+
     public function newContact()
     {
         // Validate input data
@@ -37,7 +41,7 @@ class FormContact extends Component
         // SALVAR NO BANCO DE DADOS
 
 
-        Contact::firstOrCreate(
+        $result = Contact::firstOrCreate(
             [
                 'name' => $this->name,
                 'email' => $this->email,
@@ -53,10 +57,18 @@ class FormContact extends Component
         // $this->phone = '';
 
         // option 2
-        $this->reset();
+        // $this->reset();
 
         // option 3
         // $this->reset(['name', 'email', 'phone']);
+
+        /// Verificar se o contato foi criado ou se ocorreu um conflito de duplicidade
+        if ($result->wasRecentlyCreated) {
+            $this->success = 'Contact added successfully!';
+            $this->reset(['name', 'email', 'phone']);
+        } else {
+            $this->error = 'A contact already exists.';
+        }
     }
 
     public function render()
