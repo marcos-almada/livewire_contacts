@@ -17,6 +17,9 @@
                 <div class="col">{{ $contact->name }}</div>
                 <div class="col">{{ $contact->email }}</div>
                 <div class="col">{{ $contact->phone }}</div>
+                <div class="col">
+                    <a href=" {{ route('contacts.delete', ['id' => $contact->id]) }}" class="btn btn-danger">Excluir</a>
+                </div>
             </div>
         </div>
 
