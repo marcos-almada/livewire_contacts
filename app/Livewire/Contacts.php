@@ -13,11 +13,16 @@ class Contacts extends Component
 
     public function mount()
     {
-        $this->contacts = Contact::all();
+        $this->updateContacts();
     }
 
     #[On('contactAdded')]
     public function refreshContacts()
+    {
+        $this->updateContacts();
+    }
+
+    private function updateContacts()
     {
         $this->contacts = Contact::all();
     }

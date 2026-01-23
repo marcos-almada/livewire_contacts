@@ -2,8 +2,17 @@
 
     <p class="mb-3">Contatos</p>
 
+
+    @if ($contacts->count() === 0)
+        <div class="opacity-50 text-center">
+            Nenhum contato encontrado.
+
+        </div>
+
+    @endif
+
     @foreach ($contacts as $contact)
-        <div class="card p-3 mb-1">
+        <div class="card bg-dark p-3 mb-1">
             <div class="row">
                 <div class="col">{{ $contact->name }}</div>
                 <div class="col">{{ $contact->email }}</div>
