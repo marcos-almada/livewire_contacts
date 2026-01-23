@@ -3,21 +3,29 @@
 namespace App\Livewire;
 
 use Illuminate\Support\Facades\Log;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 
 class FormContact extends Component
 {
+    #[Validate('required|string|max:255')]
+    public $name;
 
-    public $name, $email, $phone;
+    #[Validate('required|email|unique:contacts,email')]
+    public $email;
+    #[Validate('nullable|string|max:20')]
+    public $phone;
 
     public function newContact()
     {
         // Validate input data
-        $this->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:contacts,email',
-            'phone' => 'nullable|string|max:20',
-        ]);
+        // $this->validate([
+        //     'name' => 'required|string|max:255',
+        //     'email' => 'required|email|unique:contacts,email',
+        //     'phone' => 'nullable|string|max:20',
+        // ]);
+
+        $this->validate(); // usando atributos de validação definidos na propriedade da variável
 
 
 
@@ -32,7 +40,7 @@ class FormContact extends Component
         // $this->phone = '';
 
         // option 2
-        // $this->reset();
+        $this->reset();
 
         // option 3
         // $this->reset(['name', 'email', 'phone']);
