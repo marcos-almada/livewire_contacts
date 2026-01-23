@@ -12,7 +12,7 @@ class FormContact extends Component
     #[Validate('required|string|max:255')]
     public $name;
 
-    #[Validate('required|email|unique:contacts,email')]
+    #[Validate('required|email|max:255')]
     public $email;
     #[Validate('nullable|string|max:20')]
     public $phone;
