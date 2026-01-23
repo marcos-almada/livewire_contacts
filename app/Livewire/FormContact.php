@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Contact;
 use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -30,8 +31,20 @@ class FormContact extends Component
 
 
 
-        // tmp in log file
-        Log::info("New contact added: Name: {$this->name}, Email: {$this->email}, Phone: {$this->phone}");
+        // tmp in log file - ** USADO APENAS PARA TESTE/DEBUG **
+        // Log::info("New contact added: Name: {$this->name}, Email: {$this->email}, Phone: {$this->phone}");
+
+        // SALVAR NO BANCO DE DADOS
+
+
+        Contact::firstOrCreate(
+            [
+                'name' => $this->name,
+                'email' => $this->email,
+            ],
+            [
+                'phone' => $this->phone,
+            ]);
 
         // Reset form fields
         // option 1
