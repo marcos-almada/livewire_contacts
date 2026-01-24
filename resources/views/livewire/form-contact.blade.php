@@ -1,4 +1,9 @@
 <div class="card p-5">
+
+    <h3 class="mb-4">Adicionar Contato</h3>
+
+    <hr>
+
     <form wire:submit="newContact">
 
         <div class="mb-3">
