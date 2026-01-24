@@ -12,14 +12,30 @@ class Contacts extends Component
 
     use WithPagination;
 
+    public string $search = '';
+    private int $contactsPerPage = 5;
+
     #[On('contactAdded')]
     public function refreshContacts()
     {}
 
     public function render()
     {
+
+        $contacts = null;
+
+        if($this->search !== '') {
+            $contacts = Contact::where('name', 'like', '%' . $this->search . '%')
+                ->orWhere('email', 'like', '%' . $this->search . '%')
+                ->orWhere('phone', 'like', '%' . $this->search . '%')
+                ->paginate($this->contactsPerPage);
+            return view('livewire.contacts')->with([
+                'contacts' => $contacts,
+            ]);
+        }
+
         return view('livewire.contacts')->with([
-            'contacts' => Contact::paginate(5),
+            'contacts' => Contact::paginate($this->contactsPerPage),
         ]);
     }
 }

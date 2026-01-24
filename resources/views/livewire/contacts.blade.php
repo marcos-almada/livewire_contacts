@@ -1,7 +1,17 @@
 <div class="card p-5">
 
-    <h3 class="mb-4">Contatos</h3>
-    <hr>
+    {{-- o between faz com que os elementos fiquem espaçados entre si, um na esquerda e outro na direita --}}
+    <div class="d-flex justify-content-between mb-3">
+        <div>
+            <h3 class="mb-4">Contatos</h3>
+        </div>
+
+        <div class="d-flex gap-2 align-items-center">
+            <span>Pesquisar:</span>
+            <input type="text" class="form-control form-control-sm" wire:model.live="search" placeholder="Nome, email ou telefone">
+        </div>
+    </div>
+
 
     @if ($contacts->count() === 0)
         <div class="opacity-50 text-center">
@@ -18,7 +28,7 @@
                 <div class="col">{{ $contact->email }}</div>
                 <div class="col">{{ $contact->phone }}</div>
                 <div class="col">
-                    <a href=" {{ route('contacts.edit', ['id' => $contact->id]) }}" class="btn btn-secondary">Editar</a>
+                    <a href=" {{ route('contacts.edit', ['id' => $contact->id]) }}" class="btn btn-success">Editar</a>
                     <a href=" {{ route('contacts.delete', ['id' => $contact->id]) }}" class="btn btn-danger">Excluir</a>
                 </div>
             </div>
