@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
+use function PHPSTORM_META\type;
+use function Symfony\Component\Translation\t;
+
 class FormContact extends Component
 {
     #[Validate('required|string|max:255')]
@@ -16,10 +19,6 @@ class FormContact extends Component
     public $email;
     #[Validate('nullable|string|max:20')]
     public $phone;
-
-    // error and success messages
-    public $error = '';
-    public $success = '';
 
     public function newContact()
     {
@@ -68,14 +67,25 @@ class FormContact extends Component
             $this->reset(); // resetar o formulário apenas se o contato foi criado com sucesso
 
             // Set success message
-            $this->success = 'Contact added successfully!';
+            // $this->success = 'Contact added successfully!';
 
             // create event to inform other components
             $this->dispatch('contactAdded');
-
+            $this->dispatch(
+                'notify',
+                type: 'success',
+                title: 'Contato Adicionado com Sucesso!',
+                position: 'center'
+                );
 
         } else {
-            $this->error = 'A contact already exists.';
+            // Set error message
+            $this->dispatch(
+                'notify',
+                type: 'error',
+                title: 'Erro: Contato já existe!',
+                position: 'center'
+                );
         }
     }
 

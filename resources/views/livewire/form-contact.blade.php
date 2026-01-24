@@ -34,25 +34,21 @@
             <button class="btn btn-secondary px-5">Save</button>
         </div>
 
-        @if ($error)
-            <div class="alert alert-danger text-center mt-3"
-                x-data="{ show: true }"
-                x-show="show"
-                x-init="setTimeout(() => show = false, 3000)"
-            >
-                {{ $error }}
-            </div>
-        @endif
+        <script>
+            window.addEventListener('notify', (event) => {
+                let type = event.detail.type;
+                let title = event.detail.title;
+                let position = event.detail.position;
 
-        @if ($success)
-            <div class="alert alert-success text-center mt-3"
-                x-data="{ show: true }"
-                x-show="show"
-                x-init="setTimeout(() => show = false, 3000)"
-            >
-                {{ $success }}
-            </div>
-        @endif
+                Swal.fire({
+                    position: position,
+                    icon: type,
+                    title: title,
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            });
+        </script>
 
     </form>
 </div>
