@@ -5,30 +5,21 @@ namespace App\Livewire;
 use App\Models\Contact;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Contacts extends Component
 {
 
-    public $contacts;
-
-    public function mount()
-    {
-        $this->updateContacts();
-    }
+    use WithPagination;
 
     #[On('contactAdded')]
     public function refreshContacts()
-    {
-        $this->updateContacts();
-    }
-
-    private function updateContacts()
-    {
-        $this->contacts = Contact::all();
-    }
+    {}
 
     public function render()
     {
-        return view('livewire.contacts');
+        return view('livewire.contacts')->with([
+            'contacts' => Contact::paginate(5),
+        ]);
     }
 }

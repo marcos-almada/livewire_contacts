@@ -26,6 +26,10 @@
 
     @endforeach
 
+    <div class="mt-4">
+        {{ $contacts->links() }}
+    </div>
+
 
 
 </div>
